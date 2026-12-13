@@ -11,16 +11,13 @@ interface CategoryCardProps {
   index: number;
 }
 
-export const CategoryCard: React.FC<CategoryCardProps> = ({ category, c, index }) => {
+export const CategoryCard: React.FC<CategoryCardProps> = ({ category, c }) => {
   const CategoryIcon = category.icon;
 
   return (
     <Link
       to={category.route}
       className="glass-surface group rounded-2xl p-6 sm:p-7 flex flex-col justify-between h-full transition-all duration-300 hover:-translate-y-1.5 hover:border-[#22D3B8]/50 focus:outline-none"
-      style={{
-        transitionDelay: `${index * 35}ms`,
-      }}
     >
       <div>
         {/* Top Row: Category Icon Badge, Number & Navigation Arrow */}

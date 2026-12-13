@@ -21,7 +21,7 @@ export const Reveal: React.FC<RevealProps> = ({ children, className = '', style 
           obs.unobserve(el);
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.01, rootMargin: '80px 0px' }
     );
 
     obs.observe(el);
@@ -34,9 +34,8 @@ export const Reveal: React.FC<RevealProps> = ({ children, className = '', style 
       className={className}
       style={{
         opacity: inView ? 1 : 0,
-        transform: inView ? 'translate3d(0, 0, 0)' : 'translate3d(0, 22px, 0)',
-        transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)',
-        willChange: inView ? 'auto' : 'opacity, transform',
+        transform: inView ? 'none' : 'translate3d(0, 14px, 0)',
+        transition: 'opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
         ...style,
       }}
     >

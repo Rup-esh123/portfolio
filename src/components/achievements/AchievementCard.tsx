@@ -12,7 +12,7 @@ interface AchievementCardProps {
   index: number;
 }
 
-export const AchievementCard: React.FC<AchievementCardProps> = ({ item, c, index }) => {
+export const AchievementCard: React.FC<AchievementCardProps> = ({ item, c }) => {
   const renderIcon = () => {
     switch (item.iconType) {
       case 'trophy':
@@ -30,10 +30,6 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({ item, c, index
   return (
     <div
       className="glass-surface group rounded-2xl p-6 sm:p-7 flex flex-col justify-between h-full transition-all duration-300 hover:-translate-y-1.5 hover:border-[#22D3B8]/50"
-      style={{
-        animation: 'fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both',
-        animationDelay: `${index * 80}ms`,
-      }}
     >
       <div>
         {/* Top Row: Icon + Number on Left, Category Label on Right */}

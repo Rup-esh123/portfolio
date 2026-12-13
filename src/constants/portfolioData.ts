@@ -5,7 +5,7 @@ export const ACCENT2 = "#7C5CFF";
 
 export const THEMES: ThemeConfig = {
   dark: {
-    bg: "#0B0C0E",
+    bg: "#0B0C0E url('/dark_bg.jpg') center top / 100% auto repeat-y",
     surface: "#141618",
     surface2: "#1C1F22",
     border: "#26292D",
@@ -13,7 +13,7 @@ export const THEMES: ThemeConfig = {
     muted: "#8A8F98",
   },
   light: {
-    bg: "#FAFAF7",
+    bg: "#FAFAF7 url('/light_bg.jpg') center top / 100% auto repeat-y",
     surface: "#F1F1EC",
     surface2: "#E8E8E1",
     border: "#DCDCD4",
