@@ -65,11 +65,11 @@ export const SkillCategoryPage: React.FC<SkillCategoryPageProps> = ({
         className="pointer-events-none select-none fixed inset-0 overflow-hidden z-0"
       >
         <div
-          className="absolute top-24 left-1/4 w-[420px] h-[420px] rounded-full blur-[130px] opacity-20"
+          className="absolute top-24 left-1/4 w-[520px] h-[520px] rounded-full opacity-30"
           style={{ background: 'radial-gradient(circle, rgba(34, 211, 184, 0.16), transparent 70%)' }}
         />
         <div
-          className="absolute bottom-16 right-1/4 w-[380px] h-[380px] rounded-full blur-[130px] opacity-15"
+          className="absolute bottom-16 right-1/4 w-[460px] h-[460px] rounded-full opacity-25"
           style={{ background: 'radial-gradient(circle, rgba(124, 92, 255, 0.14), transparent 70%)' }}
         />
       </div>

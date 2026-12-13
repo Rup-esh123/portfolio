@@ -13,7 +13,7 @@ export const CustomCursor: React.FC = () => {
 
   // High-performance 120fps GPU coordinate references
   const mouse = useRef({ x: -100, y: -100 });
-  const pos = useRef({ x: -100, y: -100 });
+  const pos = useRef({ x: -100, y: -100, scale: 1 });
   const isVisibleRef = useRef(false);
   const isHoveredRef = useRef(false);
   const isPortraitRef = useRef(false);
@@ -89,16 +89,22 @@ export const CustomCursor: React.FC = () => {
       }
     };
 
-    // Buttery-smooth GPU frame loop
-    const animate = () => {
-      // Tuned damping factor for ultra-smooth fluid tracking
-      const ease = 0.22;
-      pos.current.x += (mouse.current.x - pos.current.x) * ease;
-      pos.current.y += (mouse.current.y - pos.current.y) * ease;
+    // Crisp, zero-lag GPU frame loop (delta-time normalized for 60Hz–144Hz+)
+    let lastTime = performance.now();
+    const animate = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const posFactor = 1 - Math.exp(-32 * dt);
+      const scaleFactor = 1 - Math.exp(-18 * dt);
+      const targetScale = isPortraitRef.current ? 3.2 : isHoveredRef.current ? 1.85 : 1;
+
+      pos.current.x += (mouse.current.x - pos.current.x) * posFactor;
+      pos.current.y += (mouse.current.y - pos.current.y) * posFactor;
+      pos.current.scale += (targetScale - pos.current.scale) * scaleFactor;
 
       if (cursorRef.current) {
-        const scale = isPortraitRef.current ? 3.2 : isHoveredRef.current ? 1.85 : 1;
-        cursorRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0) translate(-50%, -50%) scale(${scale})`;
+        cursorRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0) translate(-50%, -50%) scale(${pos.current.scale})`;
       }
 
       rafId.current = requestAnimationFrame(animate);
@@ -134,7 +140,7 @@ export const CustomCursor: React.FC = () => {
         mixBlendMode: 'difference',
         willChange: 'transform',
         transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1)',
-        transition: 'transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease',
+        transition: 'opacity 0.15s ease',
       }}
     />
   );

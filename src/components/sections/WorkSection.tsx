@@ -150,7 +150,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ c }) => {
         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
       >
         <div
-          className="absolute top-1/4 right-1/4 w-[440px] h-[440px] rounded-full blur-[130px] opacity-20"
+          className="absolute top-1/4 right-1/4 w-[520px] h-[520px] rounded-full opacity-30"
           style={{ background: 'radial-gradient(circle, rgba(34, 211, 184, 0.16), transparent 70%)' }}
         />
       </div>

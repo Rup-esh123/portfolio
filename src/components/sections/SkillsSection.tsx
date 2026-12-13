@@ -22,11 +22,11 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ c }) => {
         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
       >
         <div
-          className="absolute top-1/3 left-1/4 w-[420px] h-[420px] rounded-full blur-[120px] opacity-25"
+          className="absolute top-1/3 left-1/4 w-[520px] h-[520px] rounded-full opacity-35"
           style={{ background: 'radial-gradient(circle, rgba(34, 211, 184, 0.18), transparent 70%)' }}
         />
         <div
-          className="absolute bottom-0 right-1/4 w-[380px] h-[380px] rounded-full blur-[120px] opacity-20"
+          className="absolute bottom-0 right-1/4 w-[480px] h-[480px] rounded-full opacity-30"
           style={{ background: 'radial-gradient(circle, rgba(124, 92, 255, 0.16), transparent 70%)' }}
         />
       </div>

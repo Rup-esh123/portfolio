@@ -120,13 +120,13 @@ export default function App() {
             element={
               <div className="relative w-full">
                 {/* Sticky Hero: Pinned in viewport during initial scroll */}
-                <div className="sticky top-0 z-10 w-full min-h-[100dvh]">
+                <div className="sticky top-0 z-10 w-full min-h-[100dvh] transform-gpu">
                   <HeroSection theme={theme} toggleTheme={toggleTheme} />
                 </div>
 
                 {/* Overlapping Content: Slides up physically over the Hero as user scrolls */}
                 <div
-                  className="relative z-20 shadow-[0_-20px_50px_rgba(0,0,0,0.25)] rounded-t-[28px] sm:rounded-t-[36px] lg:rounded-t-none border-t border-black/5 dark:border-white/5 lg:border-t-0"
+                  className="relative z-20 transform-gpu shadow-[0_-20px_50px_rgba(0,0,0,0.25)] rounded-t-[28px] sm:rounded-t-[36px] lg:rounded-t-none border-t border-black/5 dark:border-white/5 lg:border-t-0"
                   style={{
                     background: colors.bg,
                   }}

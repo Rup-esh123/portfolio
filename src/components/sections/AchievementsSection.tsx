@@ -23,7 +23,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ c }) =
         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
       >
         <div
-          className="absolute top-1/3 right-1/4 w-[400px] h-[400px] rounded-full blur-[125px] opacity-20"
+          className="absolute top-1/3 right-1/4 w-[480px] h-[480px] rounded-full opacity-30"
           style={{ background: 'radial-gradient(circle, rgba(34, 211, 184, 0.16), transparent 70%)' }}
         />
       </div>

@@ -118,7 +118,6 @@ body, section, header {
 
 html {
   overflow-x: clip;
-  scroll-behavior: smooth;
 }
 
 body {
