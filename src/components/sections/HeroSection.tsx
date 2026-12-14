@@ -84,9 +84,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, toggleTheme }) 
           <button
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open navigation menu'}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-200 hover:bg-white/75 active:scale-95 bg-white/45 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.7)]"
+            className="lg:hidden w-10 h-10 rounded-full border border-black/10 ring-1 ring-inset ring-white/80 flex items-center justify-center transition-all duration-300 bg-white/35 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_28px_rgba(17,18,20,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] hover:bg-white/55 hover:border-[#22D3B8]/50 hover:shadow-[0_10px_30px_rgba(34,211,184,0.16),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:scale-105 active:scale-95"
             style={{
-              borderColor: 'rgba(255,255,255,0.65)',
               color: '#111214',
             }}
           >
@@ -97,9 +96,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, toggleTheme }) 
           <button
             aria-label="Toggle theme"
             onClick={toggleTheme}
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all duration-200 hover:bg-white/75 hover:scale-105 active:scale-95 bg-white/45 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.7)]"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-black/10 ring-1 ring-inset ring-white/80 flex items-center justify-center transition-all duration-300 bg-white/35 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_28px_rgba(17,18,20,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] hover:bg-white/55 hover:border-[#22D3B8]/50 hover:shadow-[0_10px_30px_rgba(34,211,184,0.16),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:scale-105 active:scale-95"
             style={{
-              borderColor: 'rgba(255,255,255,0.65)',
               color: '#111214',
             }}
           >
@@ -112,7 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, toggleTheme }) 
       <div className="absolute z-30 top-[82px] sm:top-[94px] md:top-[110px] left-5 sm:left-7 md:left-10 max-w-[280px] sm:max-w-sm md:max-w-md pointer-events-auto lg:top-auto lg:bottom-8 lg:left-8 lg:max-w-[400px] xl:max-w-[480px]">
         <Reveal>
           {/* Availability Badge (Glassmorphism) */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/45 border border-white/65 shadow-[0_4px_20px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-lg mb-3">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/35 border border-black/10 ring-1 ring-inset ring-white/80 shadow-[0_8px_28px_rgba(17,18,20,0.07),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 hover:bg-white/50 hover:border-[#22D3B8]/40 mb-3">
             <span className="w-2.5 h-2.5 rounded-full bg-[#22D3B8] rs-pulse" />
             <span className="text-xs sm:text-sm font-mono font-medium tracking-tight text-neutral-900">
               {heroContent.badge || 'Available for opportunities'}
